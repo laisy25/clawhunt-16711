@@ -24,7 +24,7 @@ if str(SRC) not in sys.path:
 
 from crosswire import rules as rules_mod  # noqa: E402
 from crosswire.bots import make_bot  # noqa: E402
-from crosswire.sim import alive_overlap, blink_path_clear, initial_state, start_state, step  # noqa: E402
+from crosswire.sim import alive_overlap, blink_path_clear, initial_state, start_state, state_hash, step  # noqa: E402
 
 
 def simulate(version, seed, strategies=("chaser", "chaser"), max_ticks=None, round_max_ticks=None, max_rounds=None):
@@ -80,6 +80,7 @@ def simulate(version, seed, strategies=("chaser", "chaser"), max_ticks=None, rou
         "winner": state["winner"],
         "scores": {str(p["slot"]): p["score"] for p in state["players"]},
         "end_reason": state["end_reason"],
+        "final_state_hash": state_hash(state),
         "blinks": blinks,
         "storms": storms,
         "head_on_events": head_ons,
