@@ -1,7 +1,13 @@
 {
-  "generated_utc": "2026-12-23T19:10:23Z",
+  "generated_utc": "2026-12-23T19:32:25Z",
+  "material_policy": {
+    "full_match": "rule profile with head_on_same_cell_is_lethal=true and blink_requires_clear_path=true; any overlap or blink-path violation is a verification error",
+    "defect_reproduction": "rule profile with legacy flags false; its overlap/blink-path audit counts are expected evidence of the reproduced defects, not verification errors"
+  },
   "totals": {
     "trajectories": 4,
+    "full_match_trajectories": 3,
+    "defect_reproduction_trajectories": 1,
     "ticks": 1115,
     "frames": 285,
     "files": 309,
@@ -18,6 +24,8 @@
     {
       "match_id": "cw-v010-bug001-seed03",
       "version": "0.1.0",
+      "material_role": "defect_reproduction",
+      "expected_audit": true,
       "difficulty": "hard",
       "scenario": "bug-repro:BUG-001",
       "seed": 3,
@@ -64,6 +72,8 @@
     {
       "match_id": "cw-v020-seed03",
       "version": "0.2.0",
+      "material_role": "full_match",
+      "expected_audit": false,
       "difficulty": "hard",
       "scenario": "hard-duel:seed03",
       "seed": 3,
@@ -110,6 +120,8 @@
     {
       "match_id": "cw-v020-seed10",
       "version": "0.2.0",
+      "material_role": "full_match",
+      "expected_audit": false,
       "difficulty": "hard",
       "scenario": "hard-duel:seed10",
       "seed": 10,
@@ -156,6 +168,8 @@
     {
       "match_id": "cw-v020-seed50",
       "version": "0.2.0",
+      "material_role": "full_match",
+      "expected_audit": false,
       "difficulty": "hard",
       "scenario": "hard-duel:seed50",
       "seed": 50,

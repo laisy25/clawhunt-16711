@@ -1,0 +1,4 @@
+# Environment used to record and verify the delivered trajectories.
+# Interpreter: CPython 3.14.0 (Windows 11) -- see evidence/environment.txt.
+# Install: python -m pip install -r requirements-lock.txt
+Pillow==12.1.1

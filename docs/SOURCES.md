@@ -24,7 +24,7 @@
 
 **Pillow wheel 的捆绑组件**：Pillow 的二进制 wheel 静态链接了多个第三方组件，它们随 Pillow 安装、不由本包另行分发。本机 `pillow-12.1.1.dist-info/licenses/LICENSE`（76,436 字节）包含 Pillow 及 brotli 1.2.0、freetype 2.14.1、harfbuzz 12.3.0、lcms2 2.17、libavif 1.3.0、libjpeg-turbo 3.1.3、libpng 1.6.53、libwebp 1.6.0、openjpeg 2.5.4、tiff 4.7.1、xz 5.8.2、zlib-ng 2.3.2 的许可文本；具体清单随 wheel 构建而变，以安装后的 dist-info 为准。本包只通过 Pillow 的 Python API 使用 PNG 编解码与矢量绘制，不直接链接其内部组件。详见 `THIRD_PARTY_NOTICES.md` 的对应章节。
 
-**授权覆盖说明**：MIT 与 CC BY 4.0 均明确允许为训练/评测 AI 模型而复制、处理、改写与再分发本材料（CC BY 4.0 第 2 条与第 3(a)(1)(B) 条允许为任何目的复制与改编，包括商业目的；MIT 无用途限制）。署名建议使用：`"Crosswire Arena deliverable (ClawHunt order 16711), licensed CC BY 4.0."`（代码部分保留 MIT 版权行）。CC BY 4.0 不授予商标权或专利许可；本包不含需授权的第三方素材，因此不存在上游权利冲突。详见 `CONTENT-LICENSE.md`。
+**授权覆盖说明**：MIT 与 CC BY 4.0 均明确允许为训练/评测 AI 模型而复制、处理、改写与再分发本材料（CC BY 4.0 第 2 条与第 3(a)(1)(B) 条允许为任何目的复制与改编，包括商业目的；MIT 无用途限制）。授权方为**本单投标方（Crosswire Arena project，ClawHunt order 16711）**，可通过订单通道联系；代码与内容分别由该方依 MIT 与 CC BY 4.0 授予权利。署名建议使用：`"Crosswire Arena deliverable (ClawHunt order 16711), licensed CC BY 4.0."`（代码部分保留 MIT 版权行）。CC BY 4.0 不授予商标权或专利许可；本包不含需授权的第三方素材，因此不存在上游权利冲突。详见 `CONTENT-LICENSE.md`。
 
 ## 3. 逐条轨迹的来源与生成方式
 
@@ -48,7 +48,7 @@
 - Git：`v0.1.0` = `fd5c5d8b5ba234b3205337208ff75686deb0bb6a`（`git show v0.1.0`）；`v0.2.0` = `459d6bba5ae2f3114e7ab77783b352748f44469d`（`git show v0.2.0`）；release 提交收纳文档、轨迹与证据（`git log --decorate`）。Git 提交作者为合成项目身份 `Crosswire Arena <crosswire-arena@localhost>`，不是真实个人，不含个人信息。
 - 每条轨迹的 `manifest.game` 保存录制时的 commit/tag/分支/是否干净与完整规则快照；`manifest.file_hashes` 保存 5 个主文件哈希；`frames.jsonl` 保存每帧 PNG 字节哈希与解码像素哈希；`evidence/verification.json` 保存复验结果与环境。
 - 修改任意轨迹字节会被 `verify_trajectory.py` 检出（文件哈希、状态哈希、事件逐条比较、帧像素比较、CSV 比较）。端到端测试对"改写一条状态"和"改写一帧 PNG"各做了一次篡改拒绝验证。
-- 校验环境：Python 3.14.0、Pillow 12.1.1、Windows 11（10.0.26300 SP0）、Git 2.56.1。PNG 字节哈希与像素哈希在该环境记录；换 Pillow 版本时先用 `--no-render` 做不含像素的比较，再在记录环境复验像素。
+- 校验环境：Python 3.14.0、Pillow 12.1.1、Windows 11（10.0.26300 SP0）、Git 2.56.1。`requirements-lock.txt` 锁定 Pillow==12.1.1；PNG 字节哈希与像素哈希在该环境记录；换 Pillow 版本时先用 `--no-render` 做不含像素的比较，再在记录环境复验像素。`evidence/summary.json` 的 `material_role` 把 v0.1.0 缺陷复现标为 `defect_reproduction`（`expected_audit=true`）、v0.2.0 完整对局标为 `full_match`，供自动化复核区分预期缺陷与当前版本失败。
 
 ## 5. 合规清单
 

@@ -8,6 +8,8 @@
 
 ```
 project/
+├─ requirements.txt                Pillow>=10.1（常规安装）
+├─ requirements-lock.txt           记录环境锁定：Pillow==12.1.1（Python 3.14.0）
 ├─ src/crosswire/                 可运行工程源码（MIT）
 │  ├─ rules.py                    0.1.0 / 0.2.0 规则快照；rules_hash
 │  ├─ sim.py                      唯一状态转移 step()、规范哈希、辅助审计
@@ -31,7 +33,7 @@ project/
 └─ evidence/                      校验报告、汇总、录制/扫描/测试日志
 ```
 
-版本历史：Git 仓库位于 `project/`；`v0.1.0` = `fd5c5d8`（含 BUG-001/002 的规则基线，目前保留 tag），`v0.2.0` = `459d6bb`（修复两个缺陷，加入校验器、测试与第三方声明）。本交付另有一个 release 提交收纳文档、4 条轨迹与证据。每条轨迹的 `manifest.game` 记录录制时的 commit/tag 与规则快照。
+版本历史：Git 仓库位于 `project/`；`v0.1.0` = `fd5c5d8`（含 BUG-001/002 的规则基线，目前保留 tag），`v0.2.0` = `459d6bb`（修复两个缺陷，加入校验器、测试与第三方声明）。本交付另有 release 与后续文档/校验提交收纳文档、4 条轨迹与证据。每条轨迹的 `manifest.game` 记录录制时的 commit/tag 与规则快照。
 
 ## 2. 单条轨迹目录规范
 
@@ -49,7 +51,8 @@ data/trajectories/<match_id>/
 - 帧文件名按 tick 零填充 5 位：`frame_00137.png` 对应 tick 137。
 - 帧 tick 集合 = `{t ∈ [0,N] : t % 4 == 0} ∪ {N}`，N 为末 tick；tick 0 必有帧，末 tick 必有终局帧。
 - 一个目录只对应一条完整比赛（从初始状态到 `finished=true`），不截断。
-- 本交付的 4 个目录：`cw-v020-seed03`、`cw-v020-seed10`、`cw-v020-seed50`、`cw-v010-bug001-seed03`。
+- 非帧文件固定 6 个：`manifest.json`、`inputs.jsonl`、`states.jsonl`、`events.jsonl`、`frames.jsonl`、`trajectory.csv`。4 条轨迹共 24 个非帧文件、285 张 PNG（其中 4 张为 tick 0 初始帧），合计 **309 个文件**（`frames/` 目录本身不计）。
+- 本交付的 4 个目录：`cw-v020-seed03`、`cw-v020-seed10`、`cw-v020-seed50`、`cw-v010-bug001-seed03`。其中前 3 条是 v0.2.0 当前版本完整对局，最后 1 条是 v0.1.0 缺陷复现负样本。
 
 ## 3. 对齐契约（三要素如何对齐）
 
@@ -182,6 +185,8 @@ data/trajectories/<match_id>/
 
 ## 6. 复现与扩展
 
+环境锁定：记录与校验环境为 Python 3.14.0 + Pillow 12.1.1（Windows 11；`evidence/environment.txt`）。`requirements-lock.txt` 给出 `Pillow==12.1.1`；换 Pillow/字体版本时先用 `--no-render` 做状态/输入/事件/CSV/文件哈希校验。
+
 - **重放历史规则**：无需 checkout。`scripts/scan_seeds.py --game-version 0.1.0 --seed-start 3 --seed-end 3` 使用保留的 0.1.0 规则快照，输出 `overlaps=124`、`bad_blinks=9`；`--game-version 0.2.0` 同 seed 输出 `overlaps=0`、`bad_blinks=0`，本包 4 条轨迹的校验也按各自快照执行。
 - **新录轨迹**：`python scripts/record_match.py --match-id <id> --seed <n> [--game-version 0.2.0] [--scenario s] [--bot1-name A --bot2-name B]`。脚本绑定临时端口、启动 1 服务器线程与 2 个客户端子进程，写 `data/trajectories/<id>/`；目录已存在则拒绝。测试用 `--max-ticks` 等覆盖会写入规则快照并改变 `rules_hash`，仅用于测试。
 - **改引擎**：若改规则常量或 `step` 语义，应提升版本号并重录；旧轨迹依赖自带快照与旧渲染环境复验。
@@ -189,9 +194,10 @@ data/trajectories/<match_id>/
 
 ## 7. 数量核对
 
-- 轨迹数：**4**（3 条 v0.2.0 完整对局 + 1 条 v0.1.0 缺陷复现）。
+- 口径：**条 = 单条轨迹（一场对局）**；**1 套 = 本单 4 条**（3 条 v0.2.0 当前版本完整对局 + 1 条 v0.1.0 缺陷复现负样本）；同引擎追加 20 条 ≈ 5 套（按本单 4 条/套换算）。
+- 轨迹数：**4**（3 条 v0.2.0 完整对局 + 1 条 v0.1.0 缺陷复现）。`summary.json` 的 `material_role` 将两者分别标为 `full_match` 与 `defect_reproduction`；`verification.json` 的 `pass_policy` 说明旧版审计计数是预期缺陷证据。
 - tick：305 + 298 + 267 + 245 = **1,115**；状态行 306 + 299 + 268 + 246 = **1,119**。
-- 帧：78 + 76 + 68 + 63 = **285**；帧数据 12,140,732 字节。
-- 文件：84 + 82 + 74 + 69 = **309** 个（仅 4 条轨迹目录内的 manifest、JSONL、CSV 与 PNG；不含工程源码、文档与 evidence）；合计 **13,570,858 字节（12.94 MiB）**。
+- 帧：78 + 76 + 68 + 63 = **285**（含 4 张 tick 0 初始帧）；帧数据 12,140,732 字节。
+- 文件：84 + 82 + 74 + 69 = **309** 个 = 285 张 PNG + 4×6 个非帧文件（仅 4 条轨迹目录内；不含工程源码、文档与 evidence）；合计 **13,570,858 字节（12.94 MiB）**。
 - 每条对局：2 个独立客户端进程、真实回环端口不同、0 漏输入、录制墙钟 12.28–15.29 s（名义 12.25–15.25 s）。
 - 完整对局局均（3 条 v0.2.0）：290 tick、5 回合（4–5）、74 帧；缺陷复现：245 tick、5 回合、63 帧。

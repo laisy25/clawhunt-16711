@@ -38,10 +38,15 @@ def main(argv=None) -> int:
         counts = manifest["counts"]
         file_count, size_bytes = dir_stats(path)
         audit = audits.get(path.name) or {}
+        rules = manifest["game"]["rules"]
+        fixed_flags = bool(rules.get("head_on_same_cell_is_lethal")) and bool(rules.get("blink_requires_clear_path"))
+        material_role = "full_match" if fixed_flags else "defect_reproduction"
         rows.append(
             {
                 "match_id": manifest["match_id"],
                 "version": manifest["game"]["version"],
+                "material_role": material_role,
+                "expected_audit": (not fixed_flags),
                 "difficulty": manifest["game"]["difficulty"],
                 "scenario": manifest["scenario"],
                 "seed": manifest["game"]["seed"],
@@ -78,6 +83,8 @@ def main(argv=None) -> int:
 
     totals = {
         "trajectories": len(rows),
+        "full_match_trajectories": sum(1 for r in rows if r["material_role"] == "full_match"),
+        "defect_reproduction_trajectories": sum(1 for r in rows if r["material_role"] == "defect_reproduction"),
         "ticks": sum(r["ticks"] for r in rows),
         "frames": sum(r["frames"] for r in rows),
         "files": sum(r["files"] for r in rows),
@@ -92,6 +99,10 @@ def main(argv=None) -> int:
     }
     summary = {
         "generated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "material_policy": {
+            "full_match": "rule profile with head_on_same_cell_is_lethal=true and blink_requires_clear_path=true; any overlap or blink-path violation is a verification error",
+            "defect_reproduction": "rule profile with legacy flags false; its overlap/blink-path audit counts are expected evidence of the reproduced defects, not verification errors",
+        },
         "totals": totals,
         "trajectories": rows,
     }
@@ -99,16 +110,17 @@ def main(argv=None) -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
-    print("| match_id | version | seed | players | ticks | rounds | result | frames | blinks | storms | overlaps |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|")
+    print("| match_id | version | role | seed | players | ticks | rounds | result | frames | blinks | storms | overlaps |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for row in rows:
         players = " vs ".join(p["name"] for p in row["players"])
         winner = ("P%s" % row["winner"]) if row["winner"] else "draw"
         print(
-            "| %s | %s | %s | %s | %s | %s | %s (%s %s:%s) | %s | %s | %s | %s |"
+            "| %s | %s | %s | %s | %s | %s | %s | %s (%s %s:%s) | %s | %s | %s | %s |"
             % (
                 row["match_id"],
                 row["version"],
+                row["material_role"],
                 row["seed"],
                 players,
                 row["ticks"],
