@@ -1,9 +1,11 @@
 # Third-Party Notices
 
-This bundle contains no third-party code, images, audio, models or datasets.
-It is an original game and pipeline written for this order. The following
-external software is used at **runtime or development time only** and is not
-redistributed inside `src/`, `data/` or `evidence/`.
+This bundle contains no third-party game assets, source code, audio, datasets
+or font files of its own. It is an original game and pipeline written for this
+order; rendered frames are original images produced with the Aileron font that
+ships inside the installed Pillow build. The following external software is
+used at **runtime or development time only** and is not redistributed inside
+`src/`, `data/` or `evidence/`.
 
 | Component | Version tested | Role | License | Source |
 |---|---|---|---|---|

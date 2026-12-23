@@ -4,13 +4,13 @@
 <https://creativecommons.org/licenses/by/4.0/legalcode>
 
 **Copyright (c) 2026 Crosswire Arena project (ClawHunt order 16711 deliverable).**
-The copyright holder and licensor is the Crosswire Arena project, the bidding
-party for ClawHunt order 16711; it can be reached through the ClawHunt order
-16711 channel. Every non-code asset in this bundle was authored for this order
-and is released under CC BY 4.0. That license expressly permits copying,
-redistribution, modification, transformation, commercial use, and **use of the
-material for AI model training and evaluation**, provided attribution is given
-as below.
+The copyright holder and licensor is the Crosswire Arena project, i.e. the
+ClawHunt account that submits the winning bid for order 16711 (the contracting
+party); it can be reached through the ClawHunt order 16711 channel. Every
+non-code asset in this bundle was authored for this order and is released
+under CC BY 4.0. That license expressly permits copying, redistribution,
+modification, transformation, commercial use, and **use of the material for AI
+model training and evaluation**, provided attribution is given as below.
 
 **Attribution string:**
 

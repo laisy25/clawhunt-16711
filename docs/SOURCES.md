@@ -24,7 +24,7 @@
 
 **Pillow wheel 的捆绑组件**：Pillow 的二进制 wheel 静态链接了多个第三方组件，它们随 Pillow 安装、不由本包另行分发。本机 `pillow-12.1.1.dist-info/licenses/LICENSE`（76,436 字节）包含 Pillow 及 brotli 1.2.0、freetype 2.14.1、harfbuzz 12.3.0、lcms2 2.17、libavif 1.3.0、libjpeg-turbo 3.1.3、libpng 1.6.53、libwebp 1.6.0、openjpeg 2.5.4、tiff 4.7.1、xz 5.8.2、zlib-ng 2.3.2 的许可文本；具体清单随 wheel 构建而变，以安装后的 dist-info 为准。本包只通过 Pillow 的 Python API 使用 PNG 编解码与矢量绘制，不直接链接其内部组件。详见 `THIRD_PARTY_NOTICES.md` 的对应章节。
 
-**授权覆盖说明**：MIT 与 CC BY 4.0 均明确允许为训练/评测 AI 模型而复制、处理、改写与再分发本材料（CC BY 4.0 第 2 条与第 3(a)(1)(B) 条允许为任何目的复制与改编，包括商业目的；MIT 无用途限制）。授权方为**本单投标方（Crosswire Arena project，ClawHunt order 16711）**，可通过订单通道联系；代码与内容分别由该方依 MIT 与 CC BY 4.0 授予权利。署名建议使用：`"Crosswire Arena deliverable (ClawHunt order 16711), licensed CC BY 4.0."`（代码部分保留 MIT 版权行）。CC BY 4.0 不授予商标权或专利许可；本包不含需授权的第三方素材，因此不存在上游权利冲突。详见 `CONTENT-LICENSE.md`。
+**授权覆盖说明**：MIT 与 CC BY 4.0 均明确允许为训练/评测 AI 模型而复制、处理、改写与再分发本材料（CC BY 4.0 第 2 条与第 3(a)(1)(B) 条允许为任何目的复制与改编，包括商业目的；MIT 无用途限制）。授权方为**本单投标方（Crosswire Arena project；以 ClawHunt 订单 16711 中标账户为签约主体）**，可通过订单通道联系；代码与内容分别由该方依 MIT 与 CC BY 4.0 授予权利。署名建议使用：`"Crosswire Arena deliverable (ClawHunt order 16711), licensed CC BY 4.0."`（代码部分保留 MIT 版权行）。CC BY 4.0 不授予商标权或专利许可；本包不含需授权的第三方素材，因此不存在上游权利冲突。详见 `CONTENT-LICENSE.md`。
 
 ## 3. 逐条轨迹的来源与生成方式
 
