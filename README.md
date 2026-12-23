@@ -94,6 +94,7 @@ project/
 ├─ CONTENT-LICENSE.md           CC BY 4.0（文档、帧、轨迹、评审）
 ├─ THIRD_PARTY_NOTICES.md       运行时依赖与字体说明
 ├─ requirements.txt             Pillow>=10.1
+├─ requirements-lock.txt        记录环境锁定 Pillow==12.1.1（Python 3.14.0）
 ├─ docs/
 │  ├─ DESIGN.md                 设计说明/设计草案：规则、确定性、联机协议、bot 与渲染
 │  ├─ DELIVERY.md               交付结构、文件格式、对齐契约、示例与复核步骤
