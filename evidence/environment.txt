@@ -1,0 +1,23 @@
+Crosswire Arena deliverable - evidence environment
+generated_utc: 2026-12-23T16:58:04Z
+platform: Windows-11-10.0.26300-SP0
+python: 3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]
+pillow: 12.1.1
+git: git version 2.56.1.windows.1
+git_head: 459d6bba5ae2f3114e7ab77783b352748f44469d
+git_tags:
+v0.1.0 fd5c5d8 v0.1.0: Crosswire Arena deterministic 2P engine, 20 Hz TCP server, chaser bots, trajectory recorder, seed scanner
+v0.2.0 459d6bb v0.2.0: fix BUG-001 (head-on same-cell collision) and BUG-002 (blink must have a clear path); add verifier, seed scan, tests and third-party notices
+git_log:
+459d6bb (HEAD -> master, tag: v0.2.0) v0.2.0: fix BUG-001 (head-on same-cell collision) and BUG-002 (blink must have a clear path); add verifier, seed scan, tests and third-party notices
+fd5c5d8 (tag: v0.1.0) v0.1.0: Crosswire Arena deterministic 2P engine, 20 Hz TCP server, chaser bots, trajectory recorder, seed scanner
+
+Measured on this machine (evidence/test-unit.log, evidence/verify-all.log, evidence/summary.log):
+  unittest: Ran 30 tests in 14.068s, OK
+  verify_all: 6.05 s for 4 trajectories / 1,115 ticks / 285 re-rendered frames
+  summarize: 0.22 s
+Trajectory recording wall times (manifest.result.wall_duration_ms / duration_ms):
+  cw-v010-bug001-seed03: wall=12283.7 ms nominal=12250.0 ms ticks=245 frames=63 version=0.1.0 tag=v0.1.0 dirty=False
+  cw-v020-seed03: wall=15287.5 ms nominal=15250.0 ms ticks=305 frames=78 version=0.2.0 tag=v0.2.0 dirty=False
+  cw-v020-seed10: wall=14937.1 ms nominal=14900.0 ms ticks=298 frames=76 version=0.2.0 tag=v0.2.0 dirty=False
+  cw-v020-seed50: wall=13387.3 ms nominal=13350.0 ms ticks=267 frames=68 version=0.2.0 tag=v0.2.0 dirty=False

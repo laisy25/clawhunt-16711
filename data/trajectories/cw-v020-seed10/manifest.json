@@ -1,0 +1,230 @@
+{
+  "schema": "clawhunt.playtrajectory/1",
+  "material_type": "multiplayer_playthrough_trajectory",
+  "match_id": "cw-v020-seed10",
+  "scenario": "hard-duel:seed10",
+  "created_utc": "2026-12-23T16:43:13.073Z",
+  "ended_utc": "2026-12-23T16:43:28.093Z",
+  "game": {
+    "id": "crosswire-arena",
+    "title": "Crosswire Arena",
+    "difficulty": "hard",
+    "version": "0.2.0",
+    "git_commit": "459d6bba5ae2f3114e7ab77783b352748f44469d",
+    "git_tag": "v0.2.0",
+    "git_branch": "master",
+    "git_dirty": false,
+    "renderer": "renderer-1",
+    "rules": {
+      "version": "0.2.0",
+      "ruleset": "crosswire-hard",
+      "game": {
+        "id": "crosswire-arena",
+        "title": "Crosswire Arena",
+        "difficulty": "hard"
+      },
+      "tick_rate_hz": 20,
+      "frame_every_n_ticks": 4,
+      "grid": {
+        "width": 25,
+        "height": 15
+      },
+      "walls": [
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          18,
+          11
+        ]
+      ],
+      "spawns": [
+        {
+          "slot": 1,
+          "x": 4,
+          "y": 7,
+          "dir": "R"
+        },
+        {
+          "slot": 2,
+          "x": 20,
+          "y": 7,
+          "dir": "L"
+        }
+      ],
+      "turn": {
+        "left": "counterclockwise",
+        "right": "clockwise",
+        "both": "no_turn"
+      },
+      "blink": {
+        "cells": 3,
+        "charges_per_round": 1,
+        "invalid_request": "ignored_no_charge_spent"
+      },
+      "match": {
+        "points_to_win": 3,
+        "max_rounds": 12,
+        "max_ticks": 1800,
+        "round_max_ticks": 700
+      },
+      "storm": {
+        "start_tick": 30,
+        "every_ticks": 25,
+        "max_margin": 3
+      },
+      "death_causes": [
+        "out_of_bounds",
+        "wall",
+        "trail_own",
+        "trail_other",
+        "storm",
+        "head_on"
+      ],
+      "head_on_same_cell_is_lethal": true,
+      "blink_requires_clear_path": true
+    },
+    "rules_hash": "79006f074544704b509f0541321bb7297665b0b197a2365f5ea658fe8c6ad3fb",
+    "seed": 10,
+    "tick_rate_hz": 20,
+    "frame_rate_hz": 5.0,
+    "frame_every_n_ticks": 4,
+    "canvas": {
+      "width": 1128,
+      "height": 568
+    }
+  },
+  "players": [
+    {
+      "slot": 1,
+      "name": "CHARLIE-01",
+      "strategy": "chaser",
+      "kind": "deterministic bot client (independent process)"
+    },
+    {
+      "slot": 2,
+      "name": "DELTA-01",
+      "strategy": "chaser",
+      "kind": "deterministic bot client (independent process)"
+    }
+  ],
+  "network": {
+    "protocol": "ndjson-over-tcp",
+    "bind_host": "127.0.0.1",
+    "port": 56969,
+    "transport": "loopback TCP, two independent client processes, one connection per player",
+    "pacing": "at each 50 ms tick boundary the server sends state[t-1]; the input for tick t is due within input_timeout_ms",
+    "input_lead_ticks": 0,
+    "input_timeout_ms": 400,
+    "tick_rate_hz": 20,
+    "clients": [
+      {
+        "slot": 1,
+        "name": "CHARLIE-01",
+        "strategy": "chaser",
+        "remote": "127.0.0.1:56970",
+        "join_utc": "2026-12-23T16:43:13.060Z",
+        "input_packets": 298,
+        "missed_inputs": 0
+      },
+      {
+        "slot": 2,
+        "name": "DELTA-01",
+        "strategy": "chaser",
+        "remote": "127.0.0.1:56971",
+        "join_utc": "2026-12-23T16:43:13.070Z",
+        "input_packets": 298,
+        "missed_inputs": 0
+      }
+    ],
+    "missed_inputs": 0,
+    "match_started_utc": "2026-12-23T16:43:13.073Z",
+    "match_ended_utc": "2026-12-23T16:43:28.078Z"
+  },
+  "result": {
+    "winner": 1,
+    "scores": {
+      "1": 3,
+      "2": 2
+    },
+    "rounds": 5,
+    "end_reason": "points",
+    "finished": true,
+    "final_state_hash": "1b1b09fa376d8cb98319254dcefe88e36c85ab5758a2a06f352a53b3c5012054",
+    "ticks": 298,
+    "duration_ms": 14900.0,
+    "wall_duration_ms": 14937.1
+  },
+  "alignment": {
+    "tick_rate_hz": 20,
+    "frame_every_n_ticks": 4,
+    "frame_ticks": "tick % frame_every_n_ticks == 0, plus the final tick",
+    "tick0": "initial state, empty input, always framed",
+    "input_semantics": "inputs.jsonl tick t is the input applied by step() to produce state[t]; it was chosen from state[t-1]",
+    "state_hash": "sha256 of canonical JSON (sorted keys, no extra whitespace, UTF-8)",
+    "pixels_sha256": "sha256 of RGB bytes decoded from the PNG",
+    "frame_rule": "frames/frame_{tick:05d}.png == render(state[tick], inputs[tick])",
+    "replay": "state[0] + inputs[1..N] -> state[N]; all states, frames and csv rows must agree",
+    "sim_event_types": [
+      "blink",
+      "death",
+      "head_on",
+      "match_end",
+      "round_end",
+      "round_start",
+      "storm"
+    ]
+  },
+  "counts": {
+    "ticks": 298,
+    "states": 299,
+    "input_rows": 299,
+    "frames": 76,
+    "events": 29,
+    "sim_events": 26,
+    "network_events": 3,
+    "missed_inputs": 0,
+    "blink_events": 1,
+    "death_events": 5,
+    "head_on_events": 0,
+    "storm_events": 9,
+    "round_end_events": 5
+  },
+  "files": {
+    "inputs": "inputs.jsonl",
+    "states": "states.jsonl",
+    "events": "events.jsonl",
+    "frames_index": "frames.jsonl",
+    "trajectory_csv": "trajectory.csv",
+    "frames_dir": "frames",
+    "manifest": "manifest.json"
+  },
+  "file_hashes": {
+    "inputs.jsonl": "ed93e950c316ccc126dca9024bef5a75690108f8174c5e65d73a7295dc242249",
+    "states.jsonl": "45206b92cb9670996b8a51e5dd6c56a7b81317267ef3fc4604d9738301087c4c",
+    "events.jsonl": "f46e839122493279182c559112735c15150550517b05c83522ed34f338517e12",
+    "frames.jsonl": "3068ed8612fc8f50dc399104e9977a52ba422c739a585b28e92ad264aec42d6c",
+    "trajectory.csv": "80af838d82e24f5c4853efe65c25dd3ac63e11f39fcff3d9aa9eac5da4814970"
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "trajectory": "C:\\Users\\36315\\Documents\\Codex\\ClawHunt-Control\\data\\ClawHunt-DSH\\16711\\owner\\project\\data\\trajectories\\cw-v010-bug001-seed03",
+  "match_id": "cw-v010-bug001-seed03",
+  "version": "0.1.0",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "details": {
+    "ticks_replayed": 245,
+    "tick_count": 245,
+    "frames_checked": 63,
+    "frames_rendered": 63,
+    "git": {
+      "commit": "fd5c5d8b5ba234b3205337208ff75686deb0bb6a",
+      "tag": "v0.1.0",
+      "branch": "master",
+      "dirty": false
+    },
+    "counts": {
+      "ticks": 245,
+      "states": 246,
+      "input_rows": 246,
+      "frames": 63,
+      "events": 37,
+      "sim_events": 34,
+      "network_events": 3,
+      "missed_inputs": 0,
+      "blink_events": 9,
+      "death_events": 7,
+      "head_on_events": 0,
+      "storm_events": 7,
+      "round_end_events": 5
+    },
+    "result": {
+      "winner": 2,
+      "scores": {
+        "1": 0,
+        "2": 3
+      },
+      "rounds": 5,
+      "end_reason": "points",
+      "finished": true,
+      "final_state_hash": "02905bddea690e4980f1a1bccedb4ee25f1fd805e41c84b06f74acc36d9a07ab",
+      "ticks": 245,
+      "duration_ms": 12250.0,
+      "wall_duration_ms": 12283.7
+    },
+    "audit": {
+      "alive_overlap_ticks": 124,
+      "alive_overlaps_first": [
+        {
+          "tick": 11,
+          "at": [
+            11,
+            9
+          ]
+        },
+        {
+          "tick": 12,
+          "at": [
+            11,
+            8
+          ]
+        },
+        {
+          "tick": 13,
+          "at": [
+            11,
+            7
+          ]
+        },
+        {
+          "tick": 15,
+          "at": [
+            10,
+            6
+          ]
+        },
+        {
+          "tick": 17,
+          "at": [
+            9,
+            5
+          ]
+        },
+        {
+          "tick": 18,
+          "at": [
+            8,
+            5
+          ]
+        },
+        {
+          "tick": 21,
+          "at": [
+            7,
+            5
+          ]
+        },
+        {
+          "tick": 22,
+          "at": [
+            6,
+            5
+          ]
+        }
+      ],
+      "blink_path_violations": 9,
+      "blink_path_violations_first": [
+        {
+          "tick": 49,
+          "slot": 1,
+          "from": [
+            4,
+            13
+          ],
+          "to": [
+            1,
+            13
+          ],
+          "path": [
+            [
+              3,
+              13
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              1,
+              13
+            ]
+          ]
+        },
+        {
+          "tick": 49,
+          "slot": 2,
+          "from": [
+            2,
+            13
+          ],
+          "to": [
+            5,
+            13
+          ],
+          "path": [
+            [
+              3,
+              13
+            ],
+            [
+              4,
+              13
+            ],
+            [
+              5,
+              13
+            ]
+          ]
+        },
+        {
+          "tick": 91,
+          "slot": 2,
+          "from": [
+            17,
+            4
+          ],
+          "to": [
+            17,
+            7
+          ],
+          "path": [
+            [
+              17,
+              5
+            ],
+            [
+              17,
+              6
+            ],
+            [
+              17,
+              7
+            ]
+          ]
+        },
+        {
+          "tick": 92,
+          "slot": 1,
+          "from": [
+            21,
+            7
+          ],
+          "to": [
+            18,
+            7
+          ],
+          "path": [
+            [
+              20,
+              7
+            ],
+            [
+              19,
+              7
+            ],
+            [
+              18,
+              7
+            ]
+          ]
+        },
+        {
+          "tick": 137,
+          "slot": 1,
+          "from": [
+            21,
+            1
+          ],
+          "to": [
+            21,
+            4
+          ],
+          "path": [
+            [
+              21,
+              2
+            ],
+            [
+              21,
+              3
+            ],
+            [
+              21,
+              4
+            ]
+          ]
+        },
+        {
+          "tick": 174,
+          "slot": 1,
+          "from": [
+            11,
+            3
+          ],
+          "to": [
+            11,
+            6
+          ],
+          "path": [
+            [
+              11,
+              4
+            ],
+            [
+              11,
+              5
+            ],
+            [
+              11,
+              6
+            ]
+          ]
+        }
+      ],
+      "alive_players_in_storm": 0,
+      "legacy_bug_expected": {
+        "head_on_not_lethal": true,
+        "blink_ignores_path": true
+      }
+    }
+  },
+  "audit": {
+    "alive_overlap_ticks": 124,
+    "alive_overlaps_first": [
+      {
+        "tick": 11,
+        "at": [
+          11,
+          9
+        ]
+      },
+      {
+        "tick": 12,
+        "at": [
+          11,
+          8
+        ]
+      },
+      {
+        "tick": 13,
+        "at": [
+          11,
+          7
+        ]
+      },
+      {
+        "tick": 15,
+        "at": [
+          10,
+          6
+        ]
+      },
+      {
+        "tick": 17,
+        "at": [
+          9,
+          5
+        ]
+      },
+      {
+        "tick": 18,
+        "at": [
+          8,
+          5
+        ]
+      },
+      {
+        "tick": 21,
+        "at": [
+          7,
+          5
+        ]
+      },
+      {
+        "tick": 22,
+        "at": [
+          6,
+          5
+        ]
+      }
+    ],
+    "blink_path_violations": 9,
+    "blink_path_violations_first": [
+      {
+        "tick": 49,
+        "slot": 1,
+        "from": [
+          4,
+          13
+        ],
+        "to": [
+          1,
+          13
+        ],
+        "path": [
+          [
+            3,
+            13
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            1,
+            13
+          ]
+        ]
+      },
+      {
+        "tick": 49,
+        "slot": 2,
+        "from": [
+          2,
+          13
+        ],
+        "to": [
+          5,
+          13
+        ],
+        "path": [
+          [
+            3,
+            13
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            5,
+            13
+          ]
+        ]
+      },
+      {
+        "tick": 91,
+        "slot": 2,
+        "from": [
+          17,
+          4
+        ],
+        "to": [
+          17,
+          7
+        ],
+        "path": [
+          [
+            17,
+            5
+          ],
+          [
+            17,
+            6
+          ],
+          [
+            17,
+            7
+          ]
+        ]
+      },
+      {
+        "tick": 92,
+        "slot": 1,
+        "from": [
+          21,
+          7
+        ],
+        "to": [
+          18,
+          7
+        ],
+        "path": [
+          [
+            20,
+            7
+          ],
+          [
+            19,
+            7
+          ],
+          [
+            18,
+            7
+          ]
+        ]
+      },
+      {
+        "tick": 137,
+        "slot": 1,
+        "from": [
+          21,
+          1
+        ],
+        "to": [
+          21,
+          4
+        ],
+        "path": [
+          [
+            21,
+            2
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            21,
+            4
+          ]
+        ]
+      },
+      {
+        "tick": 174,
+        "slot": 1,
+        "from": [
+          11,
+          3
+        ],
+        "to": [
+          11,
+          6
+        ],
+        "path": [
+          [
+            11,
+            4
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            11,
+            6
+          ]
+        ]
+      }
+    ],
+    "alive_players_in_storm": 0,
+    "legacy_bug_expected": {
+      "head_on_not_lethal": true,
+      "blink_ignores_path": true
+    }
+  },
+  "blob": {
+    "match_id": "cw-v010-bug001-seed03",
+    "version": "0.1.0",
+    "renderer": "renderer-1",
+    "rules_hash": "1fa3cabfabfa8b0deea58efa32d43751be67480b27ef97d06d45fc2de7834b9b",
+    "seed": 3,
+    "tick_rate_hz": 20,
+    "frame_every_n_ticks": 4,
+    "rule_flags": {
+      "head_on_same_cell_is_lethal": false,
+      "blink_requires_clear_path": false
+    }
+  }
+}
