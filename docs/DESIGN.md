@@ -32,7 +32,7 @@
 - **纯函数转移**：`step` 只依赖 `(state, inputs, rules)`，内部 `deepcopy` 后修改并返回新状态；不读环境变量、时间、随机源或文件。同一输入序列必得同一状态序列。
 - **完整状态**：一个状态包含 tick、回合号、回合内 tick、风暴边界、双方位置/方向/分数/余量/存活、双方完整轨迹、回合结果、比赛结果。结果不是事后统计，而是状态的一部分。
 - **规范哈希**：`canonical_json = json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)`，UTF-8；`state_hash = sha256(canonical_json(state))`，`rules_hash` 同理。键序不影响哈希。
-- **输入记录语义**：`inputs.jsonl` 的 tick `t` 行就是 `step(state[t-1], inputs[t])` 实际应用的输入（tick 0 固定空）。客户端在收到 `state[t-1]` 后选择它，因此重放只需输入序列，不需要重跑 bot。
+- **输入记录语义**：`inputs.jsonl` 的 tick `t` 行就是 `step(state[t-1], inputs[t])` 实际应用的输入（tick 0 固定空），即对 t ≥ 1 有 `state[t] = step(state[t-1], inputs[t])`；第 t 行输入对应 tick t 的状态，不是 tick t+1。客户端在收到 `state[t-1]` 后选择它，因此重放只需输入序列，不需要重跑 bot。
 - **帧函数**：`frame(t) = render(state[t], inputs[t], meta, rules)`；在 `t % 4 == 0` 或 `t == 末 tick` 时保存。PNG 字节哈希与解码后 RGB 像素哈希都入 `frames.jsonl`。重渲染校验的是像素哈希；在 Pillow 12.1.1 下 PNG 字节哈希也稳定。
 - **规则快照不可变**：旧轨迹自带规则快照，校验器按快照重放。v0.2.0 代码保留 v0.1.0 快照（两个布尔规则开关为 false），因此不必 checkout 旧代码就能复现历史缺陷——这使 BUG 回归测试与旧记录校验可在同一版本完成。
 - **清洁溯源**：录制时由 `recorder.git_provenance()` 读取 `HEAD`、精确 tag、分支与已跟踪文件是否修改，写入 manifest；`verify_all.py` 默认要求 `git_dirty=false` 且 tag 指向记录的 commit。

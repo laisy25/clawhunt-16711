@@ -93,10 +93,19 @@ def main(argv=None) -> int:
         "round_end_events": 0,
         "sim_events": 0,
     }
+    legacy_audit = {"alive_overlap_ticks": 0, "blink_path_violations": 0}
+    fixed_audit = {"alive_overlap_ticks": 0, "blink_path_violations": 0}
     for report in reports:
         details = report.get("details", {})
         counts = details.get("counts", {})
         audit = report.get("audit", {})
+        flags = report.get("blob", {}).get("rule_flags", {})
+        if flags.get("head_on_same_cell_is_lethal") is False or flags.get("blink_requires_clear_path") is False:
+            legacy_audit["alive_overlap_ticks"] += audit.get("alive_overlap_ticks", 0)
+            legacy_audit["blink_path_violations"] += audit.get("blink_path_violations", 0)
+        if flags.get("head_on_same_cell_is_lethal") is True and flags.get("blink_requires_clear_path") is True:
+            fixed_audit["alive_overlap_ticks"] += audit.get("alive_overlap_ticks", 0)
+            fixed_audit["blink_path_violations"] += audit.get("blink_path_violations", 0)
         total["ticks"] += counts.get("ticks", 0)
         total["states"] += counts.get("states", 0)
         total["frames"] += counts.get("frames", 0)
@@ -126,6 +135,21 @@ def main(argv=None) -> int:
         "render_checked": not args.no_render,
         "totals": total,
         "errors": [e for r in reports for e in r.get("errors", [])],
+        "pass_policy": {
+            "meaning": "ok/ALL OK means the trajectory is internally consistent with the rules snapshot recorded in its own manifest; it does not mean the ruleset has no defects",
+            "legacy_profiles": {
+                "rule": "profiles with head_on_same_cell_is_lethal=false or blink_requires_clear_path=false are defect-reproduction material",
+                "treatment": "audit findings are expected evidence and are counted, not treated as verification errors",
+                "alive_overlap_ticks": legacy_audit["alive_overlap_ticks"],
+                "blink_path_violations": legacy_audit["blink_path_violations"],
+            },
+            "fixed_profiles": {
+                "rule": "profiles with both flags true",
+                "treatment": "any alive overlap, blocked blink path or alive player in the storm fails verification",
+                "alive_overlap_ticks": fixed_audit["alive_overlap_ticks"],
+                "blink_path_violations": fixed_audit["blink_path_violations"],
+            },
+        },
         "trajectories": [
             {
                 "match_id": r.get("match_id"),
@@ -161,6 +185,17 @@ def main(argv=None) -> int:
             total["missed_inputs"],
             total["alive_overlap_ticks"],
             total["blink_path_violations"],
+        )
+    )
+    print(
+        "PASS POLICY: ok means each trajectory matches its own recorded rules; legacy defect-repro profiles: "
+        "alive_overlap_ticks=%d blink_path_violations=%d (expected, audited); fixed profiles: "
+        "alive_overlap_ticks=%d blink_path_violations=%d (must be 0)"
+        % (
+            legacy_audit["alive_overlap_ticks"],
+            legacy_audit["blink_path_violations"],
+            fixed_audit["alive_overlap_ticks"],
+            fixed_audit["blink_path_violations"],
         )
     )
     return 0 if aggregate["all_ok"] else 1

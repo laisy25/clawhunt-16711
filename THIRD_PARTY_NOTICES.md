@@ -27,3 +27,33 @@ Notes:
   still verifies all state/input/CSV hashes when re-rendering is unavailable.
 - No real production data, credentials, personal information, account data or
   third-party game assets are included anywhere in this bundle.
+
+## Pillow wheel bundled components
+
+Pillow binary wheels statically link several third-party libraries. They
+arrive with the installed Pillow wheel and are **not** redistributed by this
+bundle (`src/`, `data/` or `evidence/`). In the tested environment, the
+installed file `pillow-12.1.1.dist-info/licenses/LICENSE` (76,436 bytes)
+contains the combined license text for Pillow and the following components:
+
+| Component | Version in tested wheel |
+|---|---|
+| brotli | 1.2.0 |
+| freetype | 2.14.1 |
+| harfbuzz | 12.3.0 |
+| lcms2 | 2.17 |
+| libavif | 1.3.0 |
+| libjpeg-turbo | 3.1.3 |
+| libpng | 1.6.53 |
+| libwebp | 1.6.0 |
+| openjpeg | 2.5.4 |
+| tiff | 4.7.1 |
+| xz | 5.8.2 |
+| zlib-ng | 2.3.2 |
+
+The exact set can vary with the wheel build and platform; consult the
+installed `dist-info` license file or Pillow's repository
+(<https://github.com/python-pillow/Pillow>) for the complete texts. This
+project only calls Pillow's Python API (PNG encode/decode, ImageDraw and
+ImageFont); it does not link these components directly, and Pillow packages
+its own license texts when installed.

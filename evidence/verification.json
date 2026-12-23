@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T16:57:34Z",
+  "generated_utc": "2026-12-23T19:10:17Z",
   "environment": {
     "python": "3.14.0",
     "pillow": "12.1.1",
@@ -26,6 +26,21 @@
     "sim_events": 109
   },
   "errors": [],
+  "pass_policy": {
+    "meaning": "ok/ALL OK means the trajectory is internally consistent with the rules snapshot recorded in its own manifest; it does not mean the ruleset has no defects",
+    "legacy_profiles": {
+      "rule": "profiles with head_on_same_cell_is_lethal=false or blink_requires_clear_path=false are defect-reproduction material",
+      "treatment": "audit findings are expected evidence and are counted, not treated as verification errors",
+      "alive_overlap_ticks": 124,
+      "blink_path_violations": 9
+    },
+    "fixed_profiles": {
+      "rule": "profiles with both flags true",
+      "treatment": "any alive overlap, blocked blink path or alive player in the storm fails verification",
+      "alive_overlap_ticks": 0,
+      "blink_path_violations": 0
+    }
+  },
   "trajectories": [
     {
       "match_id": "cw-v010-bug001-seed03",

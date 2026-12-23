@@ -61,6 +61,8 @@ data/trajectories/<match_id>/
 - `frame(t)`：`render_frame(state[t], inputs[t], meta, rules)` 的 RGB 图像（1128×568）；只有帧 tick 保存为 `frames/frame_{t:05d}.png`。
 - 哈希：`state_hash = sha256(canonical_json(state))`；`canonical_json` 为键排序、无多余空白的 UTF-8 JSON。`pixels_sha256 = sha256(解码后 RGB 字节)`；`file_sha256 = sha256(PNG 文件字节)`。
 
+**索引约定（消除歧义）**：`state[0]` 是 tick 0 的初始状态，`inputs.jsonl` 的 tick 0 行为空；对 t ≥ 1，`state[t] = step(state[t-1], inputs[t])`，即第 t 行输入产生 tick t 的状态（**不是** tick t+1）。`trajectory.csv` 的 tick 列与 `states.jsonl`、`inputs.jsonl` 的 tick 一一对应，首行是 tick 0。所谓"画面录制"即本契约下的逐帧 PNG（5 fps）＋逐 tick 输入/状态/事件，**不是封装视频**；这与 `manifest.alignment` 中的机器可读定义一致。
+
 因此对每个帧 tick `t`：
 
 ```
@@ -152,6 +154,8 @@ data/trajectories/<match_id>/
 
 ## 5. 校验契约与实测
 
+**通过口径**：`ok` / `ALL OK` 表示轨迹与其 **manifest 记录的规则快照**逐 tick 自洽，不代表轨迹中不存在缺陷。v0.1.0 快照的 `head_on_same_cell_is_lethal` 与 `blink_requires_clear_path` 均为 false，124 个双活同格 tick 与 9 次跃迁路径违规被规则审计如实计数，作为缺陷复现证据保留，不判为错误；v0.2.0 快照两开关均为 true，若出现任一同格存活、跃迁路径违规或存活玩家站在风暴区，校验即 FAIL（本包 3 条 v0.2.0 轨迹均为 0）。`verify_all.py` 会把该项写入 `evidence/verification.json` 的 `pass_policy` 并在输出中打印 `PASS POLICY` 行。
+
 单条命令：`python scripts/verify_trajectory.py data/trajectories/<match_id> [--no-render] [--require-clean-git]`。校验器逐项执行并在 JSON 报告中列出错误：
 
 1. `schema`、`material_type`、渲染器版本、规则与 `rules_hash` 一致；`game.version == rules.version`；20 Hz / 每 4 tick。
@@ -188,6 +192,6 @@ data/trajectories/<match_id>/
 - 轨迹数：**4**（3 条 v0.2.0 完整对局 + 1 条 v0.1.0 缺陷复现）。
 - tick：305 + 298 + 267 + 245 = **1,115**；状态行 306 + 299 + 268 + 246 = **1,119**。
 - 帧：78 + 76 + 68 + 63 = **285**；帧数据 12,140,732 字节。
-- 文件：84 + 82 + 74 + 69 = **309** 个（含 manifest 与帧）；合计 **13,570,858 字节（12.94 MiB）**。
+- 文件：84 + 82 + 74 + 69 = **309** 个（仅 4 条轨迹目录内的 manifest、JSONL、CSV 与 PNG；不含工程源码、文档与 evidence）；合计 **13,570,858 字节（12.94 MiB）**。
 - 每条对局：2 个独立客户端进程、真实回环端口不同、0 漏输入、录制墙钟 12.28–15.29 s（名义 12.25–15.25 s）。
 - 完整对局局均（3 条 v0.2.0）：290 tick、5 回合（4–5）、74 帧；缺陷复现：245 tick、5 回合、63 帧。

@@ -2,13 +2,13 @@
 
 **选题一句话**：两名玩家在 25×15 的电网竞技场里各驾驶一条光迹，每 tick 沿当前朝向前进一格、只能左右 90° 转向，每回合有一次 3 格"跃迁（blink）"；撞墙、越界或撞入任一玩家的轨迹即出局，先到 3 分者胜。困难档在回合第 30 / 55 / 80 tick 依次把安全区收缩为 23×13 → 21×11 → 19×9，场地另有 7 个墙格；权威服务器以 20 Hz 推进，每帧画面、每 tick 操作与结果在同一份状态上对齐记录。
 
-本包是一套**原创、可运行、可逐 tick 重放、可逐帧重渲染复核**的多人联机游玩轨迹材料：1 个可运行工程（源码、素材渲染器、版本历史、设计文档）＋ 4 条完整轨迹（3 条 v0.2.0 完整对局 ＋ 1 条 v0.1.0 缺陷复现，其中 seed 3 同时有 v0.1.0 缺陷版与 v0.2.0 修复版，可直接对照）＋ 1 份内部试玩评审 ＋ 校验证据。没有第三方素材、真实生产数据、凭证或个人信息；玩家为两个确定性 bot 客户端，各占一个独立操作系统进程。
+本包是一套**原创、可运行、可逐 tick 重放、可逐帧重渲染复核**的多人联机游玩轨迹材料：1 个可运行工程（源码、素材渲染器、版本历史、设计说明）＋ 4 条完整轨迹（3 条 v0.2.0 完整对局 ＋ 1 条 v0.1.0 缺陷复现，其中 seed 3 同时有 v0.1.0 缺陷版与 v0.2.0 修复版，可直接对照）＋ 1 份内部试玩评审 ＋ 校验证据。没有第三方素材、真实生产数据、凭证或个人信息。每局由 2 个确定性 bot 客户端（各占独立操作系统进程）经回环 TCP 接入权威服务器；轨迹形态是逐 tick 输入/状态/事件＋每 4 tick（及末 tick）的 PNG 画面序列（5 fps），不是封装视频，也不含真人玩家、键盘前端或音视频。
 
 ## 交付清单与实测结果
 
 | 验收项 | 交付物 | 实测事实（本包 4 条轨迹） |
 |---|---|---|
-| 1. 一套「多人联机·游玩轨迹」＋结构/格式说明 | `data/trajectories/` 4 条轨迹；`docs/DELIVERY.md`；本 README | 3 条 v0.2.0 完整对局 ＋ 1 条 v0.1.0 缺陷复现；共 1,115 tick、285 帧、309 个文件、13,570,858 字节（12.94 MiB） |
+| 1. 一套「多人联机·游玩轨迹」＋结构/格式说明 | `data/trajectories/` 4 条轨迹；`docs/DELIVERY.md`；本 README | 3 条 v0.2.0 完整对局 ＋ 1 条 v0.1.0 缺陷复现；共 1,115 tick、285 帧、309 个文件、13,570,858 字节（12.94 MiB）；文件数仅指 4 条轨迹目录内，不含工程/文档/证据 |
 | 2. 工程能运行 | `src/crosswire/`、`scripts/`、`tests/` | 30 个自动测试通过（含 1 个真实 TCP 双客户端端到端录制—校验测试与 2 个篡改拒绝测试）；命令见下 |
 | 2. 轨迹三要素可对齐 | 每条轨迹的 `frames/`、`inputs.jsonl`、`states.jsonl`、`events.jsonl`、`trajectory.csv` | 逐 tick 重放 1,115/1,115 tick 一致；285/285 帧由记录状态重渲染后像素级一致；0 次漏输入 |
 | 2. 评审可定位到版本与场景 | `docs/PLAYTEST.md` | BUG-001：v0.1.0 tag/commit `fd5c5d8`、match `cw-v010-bug001-seed03`、tick 11/12、帧 `frame_00012.png`、坐标 (11,9)/(11,8)；同 seed 3 的 v0.2.0 对照 `cw-v020-seed03` 中 0 次重叠 |
@@ -58,20 +58,21 @@ python scripts/scan_seeds.py --game-version 0.1.0 --seed-start 3 --seed-end 3
 
 - 测试：`Ran 30 tests ... OK`（`evidence/test-unit.log`）。
 - 校验：`evidence/verification.json` → `all_ok: true`，`trajectory_count: 4`，`totals: {ticks: 1115, frames: 285, frames_rendered_and_matched: 285, replay_ticks: 1115, missed_inputs: 0, blinks: 12, storm_events: 34, death_events: 21, alive_overlap_ticks: 124, blink_path_violations: 9}`；124 次重叠与 9 次跃迁路径违规**只**出现在 v0.1.0 缺陷复现轨迹中，3 条 v0.2.0 轨迹均为 0。`evidence/verify-all.log` 记录了 4 条均 `OK` 的逐条结果。
+- 校验通过口径：`verify_all.py` 的 `ALL OK` 指每条轨迹在**其 manifest 记录的规则快照**下自洽。v0.1.0 的两个规则开关为 false（`head_on_same_cell_is_lethal`、`blink_requires_clear_path`），故 124 个双活同格 tick 与 9 次跃迁路径违规作为**预期缺陷证据**被 audit 计数，不判错；v0.2.0 两个开关为 true，出现任一重叠、路径违规或存活玩家站在风暴区即 FAIL（本包 3 条 v0.2.0 均为 0）。`evidence/verification.json` 的 `pass_policy` 字段与 `evidence/verify-all.log` 的 `PASS POLICY` 行记录了该口径。
 - 录制墙钟：seed03 15.29 s（名义 15.25 s）、seed10 14.94 s（14.90 s）、seed50 13.39 s（13.35 s）、缺陷复现 12.28 s（12.25 s），均比名义时长多 33–38 ms。
-- 校验耗时：4 条合计约 6 s（含 285 帧重渲染，本机实测）；测试 30 条约 15 s；单条扫描约 1–3 s（bot 决策为纯 Python）。
+- 校验耗时：4 条合计约 6 s（含 285 帧重渲染，本机空载实测；耗时随机器负载变化）；测试 30 条约 15 s；单条扫描约 1–3 s（bot 决策为纯 Python）。
 
 ## 已实现的验收对应关系
 
 1. **一套材料 + 结构/格式说明**：4 条轨迹的目录规范、字段表、对齐语义、示例行见 `docs/DELIVERY.md`。
 2. **工程能运行**：`scripts/record_match.py` 启动权威服务器进程并拉起 2 个独立客户端进程，实时录制一局；`tests/test_pipeline.py::EndToEndTests` 在临时目录自动执行这条真实 TCP 路径，再调用校验器，并验证改写一条状态或一个 PNG 字节都会被拒绝。
-3. **三要素可对齐**：对任意 tick `t`：画面 `frames/frame_{t:05d}.png = render(state[t], inputs[t])`；操作 `inputs.jsonl` 的 tick `t` 行就是 `sim.step()` 生成 `state[t]` 时所应用的输入；结果（位置、方向、分数、存活、跃迁次数、风暴边界、胜者、结束原因）全部在 `states.jsonl` 的 `state[t]` 内。校验器从 `state[0]` 按输入重放到终局，逐 tick 比对完整状态与哈希，再把每一帧用记录状态重渲染并比对像素。完整定义见 `docs/DELIVERY.md` §3。
+3. **三要素可对齐**：索引约定：`state[0]` 为 tick 0 初始状态、tick 0 输入为空；对 t≥1，`state[t] = step(state[t-1], inputs[t])`（第 t 行输入产生 tick t 的状态，不是 tick t+1）。对任意帧 tick `t`：画面 `frames/frame_{t:05d}.png = render(state[t], inputs[t])`；操作 `inputs.jsonl` 的 tick `t` 行就是 `sim.step()` 生成 `state[t]` 时所应用的输入；结果（位置、方向、分数、存活、跃迁次数、风暴边界、胜者、结束原因）全部在 `states.jsonl` 的 `state[t]` 内。校验器从 `state[0]` 按输入重放到终局，逐 tick 比对完整状态与哈希，再把每一帧用记录状态重渲染并比对像素。完整定义见 `docs/DELIVERY.md` §3。
 4. **评审可定位到版本与场景**：`docs/PLAYTEST.md` 每条评审均带 `version / tag / commit / match_id / scenario / seed / tick / 帧文件 / 坐标 / 命令`。BUG-001（同格相遇不判死）与 BUG-002（跃迁只查落点、穿墙穿轨迹）在 v0.1.0 复现轨迹中各有实测证据，修复与回归测试在 v0.2.0，且同 seed 3 的 v0.2.0 对局作为对照。
 5. **来源与授权**：`docs/SOURCES.md` 逐项列明代码、文档、帧、轨迹、规则、运行时依赖与字体；MIT（代码）与 CC BY 4.0（非代码内容）均明确允许 AI 模型训练与评测、复制、改写加工、分发和商业使用，署名方式已写明。
 
 ## 同类可供量
 
-- **本单可供量：1 套（上表 4 条轨迹）**：3 条 v0.2.0 完整对局 ＋ 1 条 v0.1.0 缺陷复现；合计 1,115 tick、285 帧、309 个文件、12.94 MiB；每条对应 2 个独立客户端进程、0 漏输入、clean git 溯源。
+- **本单可供量：1 套（上表 4 条轨迹）**：3 条 v0.2.0 完整对局 ＋ 1 条 v0.1.0 缺陷复现；合计 1,115 tick、285 帧、309 个文件、12.94 MiB（309 为该 4 条轨迹目录内文件，不含工程/文档/证据）；每条对应 2 个独立客户端进程、0 漏输入、clean git 溯源。
 - **同引擎追加（同一 Crosswire Arena 困难规则、同一 `chaser` bot、不同 seed）**：按单条 250–350 tick 计，实测录制 12.3–15.3 s（20 Hz 实时节奏，2 客户端并行）＋ 回放/重渲染校验约 1.5–2 s/条；计入启停、打包、抽检与复跑，按单条约 30–40 s 机器时间保守估算，**1 小时机器时段可追加约 40–60 条经校验的同类对局**（估算，未做整批连续实测；建议按 20 条/批交付并抽检）。证据：`evidence/record-*.log`、`evidence/verify-all.log`、`evidence/scan-v020-seeds1-60.log` 与 `evidence/scan-v010-seeds1-8.log`。
 - **不在本单可供范围**：全新游戏工程或新规则集（按新单评估）；真人玩家/真人出镜/语音解说/成片视频；键盘图形前端、手柄、触屏；公网高延迟/丢包下的联机；其他难度档位（如需要，可在同一引擎上以新规则快照+新 seed 另做）；其他语言版本的文档；任何第三方 IP 素材。随时可接入的开放协议（`client.py`：`join → welcome → state → input → end`）允许第三方写键盘客户端，但本单不提供。
 
@@ -92,7 +93,7 @@ project/
 ├─ THIRD_PARTY_NOTICES.md       运行时依赖与字体说明
 ├─ requirements.txt             Pillow>=10.1
 ├─ docs/
-│  ├─ DESIGN.md                 规则、确定性、联机协议、bot 与渲染设计
+│  ├─ DESIGN.md                 设计说明/设计草案：规则、确定性、联机协议、bot 与渲染
 │  ├─ DELIVERY.md               交付结构、文件格式、对齐契约、示例与复核步骤
 │  ├─ SOURCES.md                来源、版本、授权与合规清单
 │  └─ PLAYTEST.md               内部试玩评审（版本/场景/tick/帧定位）
