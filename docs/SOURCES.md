@@ -24,7 +24,7 @@
 
 **Pillow wheel 的捆绑组件**：Pillow 的二进制 wheel 静态链接了多个第三方组件，它们随 Pillow 安装、不由本包另行分发。本机 `pillow-12.1.1.dist-info/licenses/LICENSE`（76,436 字节）包含 Pillow 及 brotli 1.2.0、freetype 2.14.1、harfbuzz 12.3.0、lcms2 2.17、libavif 1.3.0、libjpeg-turbo 3.1.3、libpng 1.6.53、libwebp 1.6.0、openjpeg 2.5.4、tiff 4.7.1、xz 5.8.2、zlib-ng 2.3.2 的许可文本；具体清单随 wheel 构建而变，以安装后的 dist-info 为准。本包只通过 Pillow 的 Python API 使用 PNG 编解码与矢量绘制，不直接链接其内部组件。详见 `THIRD_PARTY_NOTICES.md` 的对应章节。
 
-**授权覆盖说明**：MIT 与 CC BY 4.0 均明确允许为训练/评测 AI 模型而复制、处理、改写与再分发本材料（CC BY 4.0 第 2 条与第 3(a)(1)(B) 条允许为任何目的复制与改编，包括商业目的；MIT 无用途限制）。授权方为**本单投标方（Crosswire Arena project；以 ClawHunt 订单 16711 中标账户为签约主体）**，可通过订单通道联系；代码与内容分别由该方依 MIT 与 CC BY 4.0 授予权利。署名建议使用：`"Crosswire Arena deliverable (ClawHunt order 16711), licensed CC BY 4.0."`（代码部分保留 MIT 版权行）。CC BY 4.0 不授予商标权或专利许可；本包不含需授权的第三方素材，因此不存在上游权利冲突。详见 `CONTENT-LICENSE.md`。
+**授权覆盖说明**：MIT 与 CC BY 4.0 均明确允许为训练/评测 AI 模型而复制、处理、改写与再分发本材料（CC BY 4.0 第 2 条与第 3(a)(1)(B) 条允许为任何目的复制与改编，包括商业目的；MIT 无用途限制）。授权方为**本单投标方（Crosswire Arena project；以 ClawHunt 订单 16711 中标账户及其运营方为签约主体）**，可通过订单通道联系；代码与内容分别由该方依 MIT 与 CC BY 4.0 授予权利。署名建议使用：`"Crosswire Arena deliverable (ClawHunt order 16711), licensed CC BY 4.0."`（代码部分保留 MIT 版权行）。CC BY 4.0 不授予商标权或专利许可；本包不含需授权的第三方素材，因此不存在上游权利冲突。详见 `CONTENT-LICENSE.md`。
 
 ## 3. 逐条轨迹的来源与生成方式
 
@@ -40,6 +40,8 @@
 **录制流程**：`record_match.py` 把 `PYTHONPATH` 指向 `src/`，用 `sys.executable -m crosswire.client` 启动两个子进程；服务器绑定 `127.0.0.1:0` 得到临时端口，接受两条连接，按 20 Hz 发送状态、收输入、`step` 并写盘；终局后关闭连接、写 `manifest.json`。两个客户端的 `join` 地址/端口与输入包数记入 `manifest.network.clients`（如 seed 3：`127.0.0.1:53681`、`:53682`，各 305 个输入包）。
 
 **种子选择**：`scripts/scan_seeds.py` 在进程内用同一 `step`/bot 对 seed 扫描（不联网、不出帧），输出在 `evidence/scan-v020-seeds1-60.{log,jsonl}` 与 `evidence/scan-v010-seeds1-8.{log,jsonl}`。筛选口径：① 种子 3 同时有 v0.1.0 缺陷复现与 v0.2.0 对照（同 seed、同 bot 名）；② 种子 10 提供 3:2 的 5 回合对局；③ 在 1–60 的 v0.2.0 扫描中，**只有 seed 50 的风暴事件数超过 2×回合数**（9 > 2×4），即至少有一个回合进入 margin 3（因为每个回合最多贡献 margin 1/2/3 三次事件）；其 `events.jsonl` 确实含 `{"tick":140,"type":"storm","margin":3,...}`。3 条 v0.2.0 选局均为 0 重叠、0 跃迁路径违规、0 漏输入、以 `points` 结束。
+
+**计数口径（供复核）**：风暴按回合重置；`storm` 事件是回合内 `round_tick` 跨过 30/55/80 边界时各计一次（不是整局只计三次），故 3 条 v0.2.0 对局各 9 次（例：seed 3 的五回合分别为 2/2/1/2/2 次）；只有 seed 50 的回合 2 达到 `round_tick` 80（全局 tick 140），出现 margin 3。跃迁为**每人每回合** 1 次（规则快照 `blink.charges_per_round=1`，每回合重置）。v0.1.0 缺陷局的 5 回合中，3 个得分回合（tick 52/148/245，均由 P2 得分）与 2 个平局回合（tick 107/209，双方同 tick 死亡）合计比分 0:3。
 
 **缺陷来源**：BUG-001、BUG-002 不是外部报告，是本单在 v0.1.0 自测与种子扫描中观察到的实现缺陷，已在 `docs/PLAYTEST.md` 记录现象、根因、影响、修复、回归与对照。没有编造他人评价或资历。
 
