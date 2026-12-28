@@ -69,7 +69,7 @@ python scripts/scan_seeds.py --game-version 0.1.0 --seed-start 3 --seed-end 3
 ## 已实现的验收对应关系
 
 1. **一套材料 + 结构/格式说明**：4 条轨迹的目录规范、字段表、对齐语义、示例行见 `docs/DELIVERY.md`。
-2. **工程能运行**：`scripts/record_match.py` 启动权威服务器进程并拉起 2 个独立客户端进程，实时录制一局；`tests/test_pipeline.py::EndToEndTests` 在临时目录自动执行这条真实 TCP 路径，再调用校验器，并验证改写一条状态或一个 PNG 字节都会被拒绝。
+2. **工程能运行**：`scripts/record_match.py` 在录制主进程内运行权威服务器线程，并拉起 2 个独立客户端子进程，实时录制一局；`tests/test_pipeline.py::EndToEndTests` 在临时目录自动执行这条真实 TCP 路径，再调用校验器，并验证改写一条状态或一个 PNG 字节都会被拒绝。
 3. **三要素可对齐**：索引约定：`state[0]` 为 tick 0 初始状态、tick 0 输入为空；对 t≥1，`state[t] = step(state[t-1], inputs[t])`（第 t 行输入产生 tick t 的状态，不是 tick t+1）。对任意帧 tick `t`：画面 `frames/frame_{t:05d}.png = render(state[t], inputs[t])`；操作 `inputs.jsonl` 的 tick `t` 行就是 `sim.step()` 生成 `state[t]` 时所应用的输入；结果（位置、方向、分数、存活、跃迁次数、风暴边界、胜者、结束原因）全部在 `states.jsonl` 的 `state[t]` 内。校验器从 `state[0]` 按输入重放到终局，逐 tick 比对完整状态与哈希，再把每一帧用记录状态重渲染并比对像素。完整定义见 `docs/DELIVERY.md` §3。
 4. **评审可定位到版本与场景**：`docs/PLAYTEST.md` 每条评审均带 `version / tag / commit / match_id / scenario / seed / tick / 帧文件 / 坐标 / 命令`。BUG-001（同格相遇不判死）与 BUG-002（跃迁只查落点、穿墙穿轨迹）在 v0.1.0 复现轨迹中各有实测证据，修复与回归测试在 v0.2.0，且同 seed 3 的 v0.2.0 对局作为对照。
 5. **来源与授权**：`docs/SOURCES.md` 逐项列明代码、文档、帧、轨迹、规则、运行时依赖与字体；MIT（代码）与 CC BY 4.0（非代码内容）均明确允许 AI 模型训练与评测、复制、改写加工、分发和商业使用，署名方式已写明。

@@ -28,7 +28,7 @@
 
 ## 3. 逐条轨迹的来源与生成方式
 
-四条轨迹都由 `scripts/record_match.py` 在本包代码上以真实回环 TCP 录制（1 个服务器进程 + 2 个独立客户端进程），stdout 原文在 `evidence/record-*.log`。录制时已跟踪文件干净（`git_dirty=false`）。
+四条轨迹都由 `scripts/record_match.py` 在本包代码上以真实回环 TCP 录制（录制主进程内的权威服务器线程 + 2 个独立客户端子进程），stdout 原文在 `evidence/record-*.log`。录制时已跟踪文件干净（`git_dirty=false`）。
 
 | 轨迹 | 生成命令（工作目录 `project/`） | 录制时 commit/tag | 结果 |
 |---|---|---|---|

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-23T19:32:25Z",
+  "generated_utc": "2026-12-28T09:37:43Z",
   "material_policy": {
     "full_match": "rule profile with head_on_same_cell_is_lethal=true and blink_requires_clear_path=true; any overlap or blink-path violation is a verification error",
     "defect_reproduction": "rule profile with legacy flags false; its overlap/blink-path audit counts are expected evidence of the reproduced defects, not verification errors"

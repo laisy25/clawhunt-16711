@@ -20,7 +20,7 @@ project/
 │  ├─ render.py                   纯函数 PNG 渲染器（renderer-1）
 │  └─ __init__.py
 ├─ scripts/
-│  ├─ record_match.py             启 1 服务器 + 2 客户端进程，录 1 条轨迹
+│  ├─ record_match.py             主进程内起服务器线程 + 2 个客户端子进程，录 1 条轨迹
 │  ├─ verify_trajectory.py        单条：重放 + 重渲染 + 事件/CSV/网络审计
 │  ├─ verify_all.py               批量校验并写 evidence/verification.json
 │  ├─ summarize.py                读 manifest/校验结果生成 evidence/summary.json

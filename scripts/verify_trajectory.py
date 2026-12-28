@@ -85,6 +85,13 @@ def _git(project_root: Path, *args) -> str:
 def verify_trajectory(outdir, check_render=True, require_clean_git=False, project_root=None) -> dict:
     outdir = Path(outdir)
     project_root = Path(project_root) if project_root else ROOT
+    # Never expose machine-specific absolute paths in reports.  Trajectories under
+    # the project are shown relative to the project root; anything else (for example
+    # a temporary test directory) is shown by its directory name only.
+    try:
+        display_path = outdir.resolve().relative_to(project_root.resolve()).as_posix()
+    except ValueError:
+        display_path = outdir.name
     errors = []
     warnings = []
     details = {}
@@ -95,7 +102,7 @@ def verify_trajectory(outdir, check_render=True, require_clean_git=False, projec
 
     manifest_path = outdir / "manifest.json"
     if not manifest_path.is_file():
-        return {"trajectory": str(outdir), "ok": False, "errors": ["manifest.json missing"], "warnings": [], "audit": {}}
+        return {"trajectory": display_path, "ok": False, "errors": ["manifest.json missing"], "warnings": [], "audit": {}}
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     game = manifest.get("game", {})
     rules = game.get("rules", {})
@@ -145,10 +152,10 @@ def verify_trajectory(outdir, check_render=True, require_clean_git=False, projec
         events_rows = _read_jsonl(outdir / "events.jsonl")
         frames_rows = _read_jsonl(outdir / "frames.jsonl")
     except (OSError, ValueError) as exc:
-        return {"trajectory": str(outdir), "ok": False, "errors": errors + [str(exc)], "warnings": warnings, "audit": audit, "details": blob}
+        return {"trajectory": display_path, "ok": False, "errors": errors + [str(exc)], "warnings": warnings, "audit": audit, "details": blob}
 
     if not states_rows:
-        return {"trajectory": str(outdir), "ok": False, "errors": errors + ["states.jsonl is empty"], "warnings": warnings, "audit": audit, "details": blob}
+        return {"trajectory": display_path, "ok": False, "errors": errors + ["states.jsonl is empty"], "warnings": warnings, "audit": audit, "details": blob}
 
     last_tick = states_rows[-1]["tick"]
     expected_ticks = list(range(0, last_tick + 1))
@@ -484,7 +491,7 @@ def verify_trajectory(outdir, check_render=True, require_clean_git=False, projec
     details["audit"] = audit
 
     return {
-        "trajectory": str(outdir),
+        "trajectory": display_path,
         "match_id": manifest.get("match_id"),
         "version": version,
         "ok": not errors,
